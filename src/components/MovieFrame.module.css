@@ -1,0 +1,28 @@
+.movie-frame {
+    position: relative;
+    width: 200px;
+    height: max-content;
+    background-color: #a0a0a0;
+    overflow: hidden;
+
+    transition: all 0.1s ease-out;
+
+    &:hover {
+        transform: scale(1.05);
+    }
+}
+
+.movie-frame-bottom {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+
+    height: 100px;
+
+    padding-left: 10px;
+    padding-right: 10px;
+
+    & p {
+        margin: 0px;
+    }
+}
