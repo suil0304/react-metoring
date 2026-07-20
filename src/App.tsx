@@ -1,122 +1,59 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import type { JSX } from 'react/jsx-runtime';
+import styles from './App.module.css';
+import MovieFrame from './MovieFrame';
 
-function App() {
-  const [count, setCount] = useState(0)
-
-  return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
-
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
+function App():JSX.Element {
+    return (
+        <>
+            <header>
+                <h1
+                    id="logo-text"
+                    className={styles["movie-font"]}
                 >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
+                    MOVIE EXPLORER
+                </h1>
+                <button
+                    id="favorite-button"
+                    className={styles["movie-font"]}
+                    type="button"
                 >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+                    My Favorites
+                </button>
+            </header>
+            <main>
+                <section>
+                    <h1 className={styles["movie-font"]}>오늘은 어떤 영화를 찾아볼까요?</h1>
+                    <p className={styles["movie-font"]}>새로운 이야기와 오래 기억될 장면을 만나보세요.</p>
+                    <form id="movie-search-form">
+                        <div>
+                            <input type="search" placeholder="영화 제목을 입력하세요." />
+                            <button type="submit">검색</button>
+                        </div>
+                    </form>
+                </section>
+                <section>
+                    <h2 className={styles["movie-font"]}>추천 영화</h2>
+                    <ul className={styles["movie-list"]}>
+                        <li>
+                            <MovieFrame name="movie1" />
+                        </li>
+                        <li>
+                            <MovieFrame name="ddddd" />
+                        </li>
+                        <li>
+                            <MovieFrame name="aaa" />
+                        </li>
+                        <li>
+                            <MovieFrame name="asd" />
+                        </li>
+                        <li>
+                            <MovieFrame name="moviea" />
+                        </li>
+                    </ul>
+                </section>
+            </main>
+        </>
+    );
 }
 
-export default App
+export default App;
